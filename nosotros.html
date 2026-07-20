@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Nosotros</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">Quiénes somos</p>
+      <h1>Nosotros</h1>
+    </div>
+
+    <section class="about-hero">
+      <div>
+        <p style="color:var(--ink-soft); font-size:15px;">
+          TechNova nació en 2019 como un pequeño taller de tres desarrolladores con una idea simple:
+          que cualquier empresa, sin importar su tamaño, merece software bien hecho. Hoy somos un
+          equipo que acompaña a sus clientes desde la primera reunión hasta el despliegue en producción,
+          cuidando cada detalle del camino.
+        </p>
+        <div class="values">
+          <span class="chip">Calidad</span>
+          <span class="chip">Cercanía</span>
+          <span class="chip">Transparencia</span>
+          <span class="chip">Innovación</span>
+        </div>
+      </div>
+      <img src="https://picsum.photos/seed/technova-team/640/480" alt="Equipo de TechNova" loading="lazy">
+    </section>
+
+    <section class="about-cards">
+      <article class="about-block">
+        <div class="num">01</div>
+        <h3>Historia</h3>
+        <p>Comenzamos en un coworking con un solo cliente. Siete años después hemos entregado más de 120 proyectos a empresas de distintos sectores, creciendo siempre de la mano de quienes confían en nosotros.</p>
+      </article>
+      <article class="about-block">
+        <div class="num">02</div>
+        <h3>Misión</h3>
+        <p>Crear soluciones tecnológicas a la medida que resuelvan problemas reales, con un trato humano y honesto, ayudando a nuestros clientes a crecer con herramientas confiables.</p>
+      </article>
+      <article class="about-block">
+        <div class="num">03</div>
+        <h3>Visión</h3>
+        <p>Ser el aliado tecnológico de referencia para las pequeñas y medianas empresas de la región, reconocidos por la calidad de nuestro trabajo y la cercanía con cada cliente.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
+      <small>© 2026 TechNova</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) renderNavbar(session, 'nosotros');
+  </script>
+</body>
+</html>
