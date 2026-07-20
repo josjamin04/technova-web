@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Servicios y productos</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="page">
+    <div class="toolbar">
+      <div class="page-head" style="margin:0">
+        <p class="eyebrow">Catálogo</p>
+        <h1>Servicios y productos</h1>
+        <p>Lo que ofrecemos a nuestros clientes. El administrador puede agregar, editar o eliminar servicios.</p>
+      </div>
+      <button class="btn btn-primary" id="btn-nuevo" onclick="abrirModal()">+ Agregar servicio</button>
+    </div>
+
+    <div id="productos-cont"></div>
+  </main>
+
+  <!-- Modal de alta / edición -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h2 id="modal-titulo">Agregar servicio</h2>
+      <form id="form-producto">
+        <div class="field">
+          <label for="f-nombre">Nombre del servicio</label>
+          <input type="text" id="f-nombre" required>
+        </div>
+        <div class="field">
+          <label for="f-desc">Descripción</label>
+          <textarea id="f-desc" required></textarea>
+        </div>
+        <div class="field">
+          <label for="f-precio">Precio (MXN)</label>
+          <input type="number" id="f-precio" min="0" required>
+        </div>
+        <div class="field">
+          <label for="f-img">URL de la imagen</label>
+          <input type="url" id="f-img" placeholder="https://…">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
+      <small>© 2026 TechNova</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/productos.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) renderNavbar(session, 'productos');
+  </script>
+</body>
+</html>
