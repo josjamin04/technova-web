@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Usuarios (API)</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">Consumo de API · JSONPlaceholder</p>
+      <h1>Directorio de usuarios</h1>
+      <p>Datos obtenidos en vivo desde una API pública. Se muestra nombre, correo, ciudad y empresa de cada usuario.</p>
+    </div>
+
+    <div id="usuarios-cont"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
+      <small>Fuente: jsonplaceholder.typicode.com/users</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/usuarios.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) renderNavbar(session, 'usuarios');
+  </script>
+</body>
+</html>
