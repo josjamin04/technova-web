@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Galería</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">Nuestro trabajo</p>
+      <h1>Galería</h1>
+      <p>Un recorrido visual por nuestro espacio, nuestro equipo y algunos de los proyectos en los que hemos trabajado.</p>
+    </div>
+
+    <div class="gallery">
+      <img src="https://picsum.photos/seed/g1/500/650" alt="Oficina de TechNova" loading="lazy">
+      <img src="https://picsum.photos/seed/g2/500/380" alt="Reunión de equipo" loading="lazy">
+      <img src="https://picsum.photos/seed/g3/500/520" alt="Sesión de trabajo" loading="lazy">
+      <img src="https://picsum.photos/seed/g4/500/420" alt="Desarrollo de software" loading="lazy">
+      <img src="https://picsum.photos/seed/g5/500/600" alt="Presentación a cliente" loading="lazy">
+      <img src="https://picsum.photos/seed/g6/500/400" alt="Espacio de coworking" loading="lazy">
+      <img src="https://picsum.photos/seed/g7/500/560" alt="Pizarra de ideas" loading="lazy">
+      <img src="https://picsum.photos/seed/g8/500/380" alt="Café y código" loading="lazy">
+      <img src="https://picsum.photos/seed/g9/500/500" alt="Lanzamiento de proyecto" loading="lazy">
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
+      <small>© 2026 TechNova</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) renderNavbar(session, 'galeria');
+  </script>
+</body>
+</html>
