@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Inicio</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar"></nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Empresa de tecnología · Fundada en 2019</p>
+        <h1>Construimos el <span class="grad">software</span> que tu negocio necesita.</h1>
+        <p class="lead" id="lead">
+          En TechNova diseñamos, desarrollamos y desplegamos soluciones web y móviles
+          a la medida. Del primer boceto al despliegue en producción.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="productos.html">Ver nuestros servicios</a>
+          <a class="btn btn-ghost" href="nosotros.html">Conócenos</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://picsum.photos/seed/technova-hero/720/540" alt="Equipo de TechNova trabajando" loading="lazy">
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="num"><span class="grad">120+</span></div><div class="lbl">Proyectos entregados</div></div>
+      <div class="stat"><div class="num"><span class="grad">98%</span></div><div class="lbl">Clientes satisfechos</div></div>
+      <div class="stat"><div class="num"><span class="grad">7</span></div><div class="lbl">Años de experiencia</div></div>
+      <div class="stat"><div class="num"><span class="grad">24/7</span></div><div class="lbl">Soporte técnico</div></div>
+    </div>
+  </header>
+
+  <!-- MENÚ PRINCIPAL -->
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">Panel principal</p>
+      <h1 id="saludo">Bienvenido</h1>
+      <p>Selecciona un módulo para comenzar a trabajar.</p>
+    </div>
+
+    <div class="menu-grid">
+      <a class="menu-card" href="nosotros.html">
+        <div class="menu-ico">🏢</div>
+        <h3>Nosotros</h3>
+        <p>Historia, misión y visión de la empresa.</p>
+        <div class="go">Abrir →</div>
+      </a>
+      <a class="menu-card" href="galeria.html">
+        <div class="menu-ico">🖼️</div>
+        <h3>Galería</h3>
+        <p>Un recorrido visual por nuestro trabajo.</p>
+        <div class="go">Abrir →</div>
+      </a>
+      <a class="menu-card" href="productos.html">
+        <div class="menu-ico">📦</div>
+        <h3>Servicios y productos</h3>
+        <p>Administra el catálogo con altas, ediciones y bajas.</p>
+        <div class="go">Abrir →</div>
+      </a>
+      <a class="menu-card" href="usuarios.html">
+        <div class="menu-ico">👥</div>
+        <h3>Usuarios (API)</h3>
+        <p>Directorio de usuarios desde una API pública.</p>
+        <div class="go">Abrir →</div>
+      </a>
+      <a class="menu-card" href="clima.html">
+        <div class="menu-ico">🌤️</div>
+        <h3>Clima (API)</h3>
+        <p>Clima actual de cualquier ciudad en tiempo real.</p>
+        <div class="go">Abrir →</div>
+      </a>
+      <a class="menu-card" href="contacto.html">
+        <div class="menu-ico">✉️</div>
+        <h3>Contacto</h3>
+        <p>Escríbenos o solicita una cotización.</p>
+        <div class="go">Abrir →</div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
+      <small>© 2026 TechNova — Todos los derechos reservados.</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) {
+      renderNavbar(session, 'inicio');
+      document.getElementById('saludo').textContent = `Hola, ${session.nombre} 👋`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Iniciar sesión</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="auth">
+    <!-- Panel de marca (lado izquierdo) -->
+    <aside class="auth-aside">
+      <div class="brandmark"><span class="brand-dot">◆</span> TechNova</div>
+      <div>
+        <h2>Software que impulsa a tu empresa.</h2>
+        <p>Plataforma interna del equipo TechNova. Inicia sesión para acceder al panel de gestión.</p>
+        <ul class="auth-points">
+          <li><span>→</span> Catálogo de servicios y productos</li>
+          <li><span>→</span> Consulta de usuarios y clima en tiempo real</li>
+          <li><span>→</span> Acceso por roles: administrador e invitado</li>
+        </ul>
+      </div>
+      <small style="color:#6b7796">© 2026 TechNova · Panel de equipo</small>
+    </aside>
+
+    <!-- Formulario (lado derecho) -->
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Bienvenido de nuevo</h1>
+        <p class="sub">Ingresa tus credenciales para continuar.</p>
+
+        <div class="error-msg" id="error-msg">Usuario o contraseña incorrectos. Verifica e inténtalo otra vez.</div>
+
+        <form id="form-login" novalidate>
+          <div class="field">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" autocomplete="username" placeholder="admin" required>
+          </div>
+          <div class="field">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Entrar al panel</button>
+        </form>
+
+        <div class="hint-box">
+          <strong>Cuentas de prueba</strong><br>
+          Administrador → <code>admin</code> / <code>admin123</code><br>
+          Invitado → <code>usuario</code> / <code>usuario123</code>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    seedUsers();
+    if (getSession()) window.location.href = 'inicio.html';
+
+    document.getElementById('form-login').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      const session = login(username, password);
+      if (session) {
+        window.location.href = 'inicio.html';
+      } else {
+        document.getElementById('error-msg').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

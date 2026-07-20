@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Contacto</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">Hablemos</p>
+      <h1>Contacto</h1>
+      <p>¿Tienes un proyecto en mente o alguna duda? Escríbenos y te responderemos lo antes posible.</p>
+    </div>
+
+    <section class="contact-grid">
+      <!-- Datos de la oficina (versión final tras resolver el conflicto) -->
+      <div>
+        <h3 style="font-size:18px">Datos de la oficina</h3>
+        <ul class="info-list">
+          <li>
+            <div class="ico">📍</div>
+            <div><b>Dirección</b><span>Av. Independencia 1234, piso 3, Col. Centro, Veracruz, Ver.</span></div>
+          </li>
+          <li>
+            <div class="ico">📞</div>
+            <div><b>Teléfono</b><span>+52 229 123 4567 (también WhatsApp)</span></div>
+          </li>
+          <li>
+            <div class="ico">✉️</div>
+            <div><b>Correo</b><span>contacto@technova.mx</span></div>
+          </li>
+          <li>
+            <div class="ico">🕘</div>
+            <div><b>Horario</b><span>Lunes a viernes, 9:00 a 18:00 h</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Formulario -->
+      <div class="form-card">
+        <div class="error-msg" id="contacto-ok" style="display:none; background:#ecfdf3; color:#027a48; border-color:#a6f4c5;">
+          ¡Gracias! Tu mensaje fue enviado correctamente.
+        </div>
+        <form id="form-contacto" novalidate>
+          <div class="field">
+            <label for="c-nombre">Nombre</label>
+            <input type="text" id="c-nombre" required>
+          </div>
+          <div class="field">
+            <label for="c-correo">Correo</label>
+            <input type="email" id="c-correo" required>
+          </div>
+          <div class="field">
+            <label for="c-mensaje">Mensaje</label>
+            <textarea id="c-mensaje" placeholder="Cuéntanos sobre tu proyecto…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
+      <small>© 2026 TechNova</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/contacto.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) renderNavbar(session, 'contacto');
+  </script>
+</body>
+</html>
