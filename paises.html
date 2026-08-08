@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Explorador de países (API)</title>
+<meta name="description" content="Explorador de países con datos en vivo de la API pública REST Countries: bandera, capital, región, población, idiomas y moneda.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8236b'/><path d='M16 7l9 9-9 9-9-9z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  (function () {
+    var t = localStorage.getItem('tn_theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar" aria-label="Navegación principal"></nav>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">Consumo de API · REST Countries</p>
+      <h1>Explorador de países</h1>
+      <p>
+        Datos en vivo de 250 países y territorios. Busca por nombre o capital,
+        filtra por región y abre cualquier tarjeta para ver el detalle completo,
+        incluido el clima de su capital.
+      </p>
+    </div>
+
+    <!-- Filtros -->
+    <section class="filters" aria-label="Filtros de búsqueda">
+      <div class="field">
+        <label for="q">Buscar</label>
+        <input type="search" id="q" placeholder="País o capital: México, Tokio…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="region">Región</label>
+        <select id="region">
+          <option value="">Todas las regiones</option>
+          <option value="Americas">América</option>
+          <option value="Europe">Europa</option>
+          <option value="Asia">Asia</option>
+          <option value="Africa">África</option>
+          <option value="Oceania">Oceanía</option>
+          <option value="Antarctic">Antártida</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="orden">Ordenar por</label>
+        <select id="orden">
+          <option value="nombre">Nombre (A–Z)</option>
+          <option value="area-desc">Superficie (mayor a menor)</option>
+          <option value="area-asc">Superficie (menor a mayor)</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="result-line">
+      <span id="conteo">Cargando países…</span>
+      <span id="fuente">Fuente: —</span>
+    </p>
+
+    <div id="paises-cont"></div>
+  </main>
+
+  <!-- Detalle del país -->
+  <div class="modal-overlay" id="detalle" role="dialog" aria-modal="true" aria-labelledby="d-nombre">
+    <div class="modal" style="position:relative">
+      <button class="modal-close" id="d-cerrar" type="button" aria-label="Cerrar detalle">✕</button>
+      <div id="d-cuerpo"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot" aria-hidden="true">◆</span> TechNova</div>
+      <small>API pública · restcountries.com/v3.1 · sin llave de acceso</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/paises.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) renderNavbar(session, 'paises');
+  </script>
+</body>
+</html>

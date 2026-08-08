@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Galería</title>
+<meta name="description" content="Galería de TechNova: nuestro espacio, el equipo y los proyectos en los que trabajamos.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8236b'/><path d='M16 7l9 9-9 9-9-9z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<!-- Aplica el tema guardado antes de pintar, para que no haya destello -->
+<script>
+  (function () {
+    var t = localStorage.getItem('tn_theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar" aria-label="Navegación principal"></nav>
+
+  <main class="page">
+    <div class="page-head reveal">
+      <p class="eyebrow">Nuestro trabajo</p>
+      <h1>Galería</h1>
+      <p>Un recorrido visual por nuestro espacio, nuestro equipo y algunos de los proyectos en los que hemos trabajado.</p>
+    </div>
+
+    <div class="gallery">
+      <img class="reveal" src="img/galeria-1-oficina.svg" alt="Oficina de TechNova" width="500" height="650" loading="lazy">
+      <img class="reveal" src="img/galeria-2-reunion.svg" alt="Reunión de equipo" width="500" height="380" loading="lazy">
+      <img class="reveal" src="img/galeria-3-sesion.svg" alt="Sesión de trabajo" width="500" height="520" loading="lazy">
+      <img class="reveal" src="img/galeria-4-desarrollo.svg" alt="Desarrollo de software" width="500" height="420" loading="lazy">
+      <img class="reveal" src="img/galeria-5-presentacion.svg" alt="Presentación a cliente" width="500" height="600" loading="lazy">
+      <img class="reveal" src="img/galeria-6-coworking.svg" alt="Espacio de coworking" width="500" height="400" loading="lazy">
+      <img class="reveal" src="img/galeria-7-pizarra.svg" alt="Pizarra de ideas" width="500" height="560" loading="lazy">
+      <img class="reveal" src="img/galeria-8-cafe.svg" alt="Café y código" width="500" height="380" loading="lazy">
+      <img class="reveal" src="img/galeria-9-lanzamiento.svg" alt="Lanzamiento de proyecto" width="500" height="500" loading="lazy">
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
+      <small>© 2026 TechNova</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) renderNavbar(session, 'galeria');
+  </script>
+</body>
+</html>

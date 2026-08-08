@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova · Memorama (API)</title>
+<meta name="description" content="Memorama de TechNova: juego de memoria con cartas repartidas en vivo por la API pública Deck of Cards.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8236b'/><path d='M16 7l9 9-9 9-9-9z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  (function () {
+    var t = localStorage.getItem('tn_theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar" aria-label="Navegación principal"></nav>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">Consumo de API · Deck of Cards</p>
+      <h1>Memorama</h1>
+      <p>
+        Las cartas no están escritas en el código: se piden en vivo a una baraja
+        que vive en el servidor de la API. Encuentra todos los pares en la menor
+        cantidad de movimientos.
+      </p>
+    </div>
+
+    <!-- Marcador y controles -->
+    <section class="juego-barra" aria-label="Marcador">
+      <div class="marcador">
+        <div class="dato">
+          <span class="k">Tiempo</span>
+          <span class="v" id="j-tiempo">00:00</span>
+        </div>
+        <div class="dato">
+          <span class="k">Movimientos</span>
+          <span class="v" id="j-movimientos">0</span>
+        </div>
+        <div class="dato">
+          <span class="k">Pares</span>
+          <span class="v" id="j-pares">0 / 8</span>
+        </div>
+        <div class="dato">
+          <span class="k">Tu récord</span>
+          <span class="v" id="j-record">—</span>
+        </div>
+      </div>
+
+      <div class="juego-controles">
+        <div class="field">
+          <label for="j-dificultad">Dificultad</label>
+          <select id="j-dificultad">
+            <option value="6">Fácil · 6 pares</option>
+            <option value="8" selected>Normal · 8 pares</option>
+            <option value="10">Difícil · 10 pares</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="j-nueva" type="button">Nueva partida</button>
+      </div>
+    </section>
+
+    <p class="result-line">
+      <span id="j-estado">Preparando la baraja…</span>
+      <span id="j-fuente">Fuente: —</span>
+    </p>
+
+    <div id="j-tablero-cont">
+      <div class="tablero" id="j-tablero"></div>
+    </div>
+
+    <!-- Fin de partida -->
+    <div class="modal-overlay" id="j-fin" role="dialog" aria-modal="true" aria-labelledby="j-fin-titulo">
+      <div class="modal" style="position:relative;max-width:420px;text-align:center">
+        <div class="fin-emoji" aria-hidden="true">🎉</div>
+        <h2 id="j-fin-titulo">¡Completado!</h2>
+        <p class="sub" id="j-fin-texto" style="color:var(--txt-2);margin-top:.5rem"></p>
+        <p class="chip chip-jade" id="j-fin-record" style="margin:1rem auto 0;display:none">Nuevo récord</p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="j-otra" type="button">Jugar otra vez</button>
+          <button class="btn btn-ghost" id="j-cerrar" type="button">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand"><span class="brand-dot" aria-hidden="true">◆</span> TechNova</div>
+      <small>API pública · deckofcardsapi.com · baraja, reparto y barajado</small>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/juego.js"></script>
+  <script>
+    const session = requireSession();
+    if (session) renderNavbar(session, 'juego');
+  </script>
+</body>
+</html>

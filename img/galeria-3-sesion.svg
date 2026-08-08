@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="500" height="520" role="img">
+  <defs>
+    <radialGradient id="g1" cx="75%" cy="14%" r="70%">
+      <stop offset="0" stop-color="#6c4bf6" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#6c4bf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="8%" cy="92%" r="65%">
+      <stop offset="0" stop-color="#0fa47f" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#0fa47f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rej" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="500" height="520" fill="#17122b"/>
+  <rect width="500" height="520" fill="url(#g1)"/>
+  <rect width="500" height="520" fill="url(#g2)"/>
+  <rect width="500" height="520" fill="url(#rej)"/>
+  <path d="M120 350h260l30 60H90z" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+  <rect x="150" y="150" width="200" height="140" rx="12" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".26" stroke-width="2"/>
+  <rect x="172" y="176" width="120" height="9" rx="4.5" fill="#e8236b" fill-opacity=".8"/>
+  <rect x="172" y="200" width="156" height="9" rx="4.5" fill="#ffffff" fill-opacity=".24"/>
+  <rect x="172" y="224" width="90" height="9" rx="4.5" fill="#ffffff" fill-opacity=".24"/>
+  <rect x="172" y="248" width="134" height="9" rx="4.5" fill="#6c4bf6" fill-opacity=".7"/>
+  <path d="M340 330v-24h44v24" fill="none" stroke="#ef9f2a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M336 306h52l-6 24h-40z" fill="#ef9f2a" fill-opacity=".7"/>
+</svg>

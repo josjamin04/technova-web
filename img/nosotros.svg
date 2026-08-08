@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img">
+  <defs>
+    <radialGradient id="g1" cx="78%" cy="12%" r="70%">
+      <stop offset="0" stop-color="#ef9f2a" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ef9f2a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="8%" cy="92%" r="65%">
+      <stop offset="0" stop-color="#6c4bf6" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#6c4bf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rej" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="#17122b"/>
+  <rect width="960" height="600" fill="url(#g1)"/>
+  <rect width="960" height="600" fill="url(#g2)"/>
+  <rect width="960" height="600" fill="url(#rej)"/>
+  <rect x="120" y="110" width="330" height="240" rx="16" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".24" stroke-width="2"/>
+  <path d="M285 110v240M120 230h330" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+  <rect x="150" y="140" width="105" height="60" rx="8" fill="#ef9f2a" fill-opacity=".55"/>
+  <rect x="315" y="140" width="105" height="60" rx="8" fill="#e8236b" fill-opacity=".45"/>
+  <rect x="150" y="260" width="105" height="60" rx="8" fill="#0fa47f" fill-opacity=".45"/>
+  <rect x="315" y="260" width="105" height="60" rx="8" fill="#6c4bf6" fill-opacity=".6"/>
+  <path d="M540 380 L650 280 L780 180" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="540" cy="380" r="18" fill="#17122b" stroke="#e8236b" stroke-width="5"/>
+  <circle cx="650" cy="280" r="18" fill="#17122b" stroke="#ef9f2a" stroke-width="5"/>
+  <circle cx="780" cy="180" r="18" fill="#17122b" stroke="#0fa47f" stroke-width="5"/>
+  <path d="M540 412v34M650 312v34M780 212v34" stroke="#ffffff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 430h720" stroke="#ffffff" stroke-opacity=".2" stroke-width="3"/>
+</svg>

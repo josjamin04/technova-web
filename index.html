@@ -4,71 +4,140 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechNova · Iniciar sesión</title>
+<meta name="description" content="Acceso al panel interno de TechNova, estudio de desarrollo de software.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8236b'/><path d='M16 7l9 9-9 9-9-9z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<!-- Aplica el tema guardado antes de pintar, para que no haya destello -->
+<script>
+  (function () {
+    var t = localStorage.getItem('tn_theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 </head>
 <body>
 
   <div class="auth">
-    <!-- Panel de marca (lado izquierdo) -->
+
+    <!-- Plano de marca -->
     <aside class="auth-aside">
-      <div class="brandmark"><span class="brand-dot">◆</span> TechNova</div>
+      <a class="brandmark anim-rise" href="index.html">
+        <span class="brand-dot" aria-hidden="true">◆</span> TechNova
+      </a>
+
       <div>
-        <h2>Software que impulsa a tu empresa.</h2>
-        <p>Plataforma interna del equipo TechNova. Inicia sesión para acceder al panel de gestión.</p>
-        <ul class="auth-points">
-          <li><span>→</span> Catálogo de servicios y productos</li>
-          <li><span>→</span> Consulta de usuarios y clima en tiempo real</li>
-          <li><span>→</span> Acceso por roles: administrador e invitado</li>
+        <p class="eyebrow anim-rise d1">Panel interno · Veracruz, MX</p>
+        <h2 class="anim-rise d1">Escribimos el software que mueve a tu empresa.</h2>
+        <p class="lead anim-rise d2">
+          Desde aquí el equipo administra el catálogo de servicios, revisa los datos
+          que llegan de APIs públicas y atiende los mensajes de los clientes.
+        </p>
+        <ul class="auth-points anim-rise d3">
+          <li><span>01</span> Catálogo de servicios con altas, cambios y bajas</li>
+          <li><span>02</span> Explorador de países y clima en tiempo real</li>
+          <li><span>03</span> Acceso por rol: administrador o invitado</li>
         </ul>
       </div>
-      <small style="color:#6b7796">© 2026 TechNova · Panel de equipo</small>
+
+      <p class="auth-foot anim-rise d4">
+        © <span data-year>2026</span> TechNova · Práctica 3er parcial · Desarrollo Web Integral
+      </p>
     </aside>
 
-    <!-- Formulario (lado derecho) -->
+    <!-- Formulario -->
     <main class="auth-main">
-      <div class="auth-card">
-        <h1>Bienvenido de nuevo</h1>
-        <p class="sub">Ingresa tus credenciales para continuar.</p>
+      <div class="auth-card anim-rise d2">
+        <h1>Entra al panel</h1>
+        <p class="sub">Usa una de las cuentas de prueba para continuar.</p>
 
-        <div class="error-msg" id="error-msg">Usuario o contraseña incorrectos. Verifica e inténtalo otra vez.</div>
+        <p class="error-msg" id="error-msg" role="alert">
+          Usuario o contraseña incorrectos. Revísalos e inténtalo otra vez.
+        </p>
 
         <form id="form-login" novalidate>
           <div class="field">
             <label for="username">Usuario</label>
-            <input type="text" id="username" autocomplete="username" placeholder="admin" required>
+            <input type="text" id="username" name="username" autocomplete="username"
+                   placeholder="admin" required autofocus>
           </div>
+
           <div class="field">
             <label for="password">Contraseña</label>
-            <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" required>
+            <div class="input-wrap">
+              <input type="password" id="password" name="password"
+                     autocomplete="current-password" placeholder="••••••••" required>
+              <button class="peek" id="btn-peek" type="button" aria-label="Mostrar contraseña">ver</button>
+            </div>
           </div>
+
           <button type="submit" class="btn btn-primary btn-block">Entrar al panel</button>
         </form>
 
         <div class="hint-box">
-          <strong>Cuentas de prueba</strong><br>
-          Administrador → <code>admin</code> / <code>admin123</code><br>
-          Invitado → <code>usuario</code> / <code>usuario123</code>
+          <strong>Cuentas de prueba</strong>
+          <p style="margin-bottom:.75rem">
+            Administrador <code>admin / admin123</code><br>
+            Invitado <code>usuario / usuario123</code>
+          </p>
+          <div class="demo-fill">
+            <button class="btn btn-ghost btn-sm" type="button"
+                    data-demo="admin" data-pass="admin123">Llenar como admin</button>
+            <button class="btn btn-ghost btn-sm" type="button"
+                    data-demo="usuario" data-pass="usuario123">Llenar como invitado</button>
+          </div>
         </div>
       </div>
     </main>
   </div>
 
   <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
   <script>
+    /* Login · Jamín ------------------------------------------------- */
     seedUsers();
-    if (getSession()) window.location.href = 'inicio.html';
+    if (getSession()) window.location.replace('inicio.html');
 
-    document.getElementById('form-login').addEventListener('submit', (e) => {
+    const form   = document.getElementById('form-login');
+    const aviso  = document.getElementById('error-msg');
+    const campoU = document.getElementById('username');
+    const campoP = document.getElementById('password');
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const username = document.getElementById('username').value.trim();
-      const password = document.getElementById('password').value;
+      const session = login(campoU.value.trim(), campoP.value);
 
-      const session = login(username, password);
       if (session) {
         window.location.href = 'inicio.html';
-      } else {
-        document.getElementById('error-msg').style.display = 'block';
+        return;
       }
+      aviso.classList.add('show');
+      form.classList.remove('shake');
+      void form.offsetWidth;            // reinicia la animación
+      form.classList.add('shake');
+      campoP.value = '';
+      campoP.focus();
+    });
+
+    /* Mostrar u ocultar la contraseña */
+    document.getElementById('btn-peek').addEventListener('click', (e) => {
+      const visible = campoP.type === 'text';
+      campoP.type = visible ? 'password' : 'text';
+      e.currentTarget.textContent = visible ? 'ver' : 'ocultar';
+    });
+
+    /* Atajos para la demostración en clase */
+    document.querySelectorAll('[data-demo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        campoU.value = btn.dataset.demo;
+        campoP.value = btn.dataset.pass;
+        aviso.classList.remove('show');
+        form.requestSubmit();
+      });
     });
   </script>
 </body>

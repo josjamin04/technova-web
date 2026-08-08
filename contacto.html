@@ -4,61 +4,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechNova · Contacto</title>
+<meta name="description" content="Escribe a TechNova: datos de la oficina en Veracruz y formulario para solicitar una cotización.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8236b'/><path d='M16 7l9 9-9 9-9-9z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<script>
+  (function () {
+    var t = localStorage.getItem('tn_theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 </head>
 <body>
 
-  <nav class="navbar" id="navbar"></nav>
+  <nav class="navbar" id="navbar" aria-label="Navegación principal"></nav>
 
   <main class="page">
-    <div class="page-head">
+    <div class="page-head reveal">
       <p class="eyebrow">Hablemos</p>
       <h1>Contacto</h1>
-      <p>¿Tienes un proyecto en mente o alguna duda? Escríbenos y te responderemos lo antes posible.</p>
+      <p>Cuéntanos qué necesitas y te respondemos el mismo día hábil.</p>
     </div>
 
     <section class="contact-grid">
-      <!-- Datos de la oficina (versión final tras resolver el conflicto) -->
-      <div>
-        <h3 style="font-size:18px">Datos de la oficina</h3>
+
+      <!-- Datos de la oficina. Versión base, antes de la Fase 5. -->
+      <div class="reveal">
+        <h3>Datos de la oficina</h3>
         <ul class="info-list">
           <li>
-            <div class="ico">📍</div>
-            <div><b>Dirección</b><span>Av. Independencia 1234, piso 3, Col. Centro, Veracruz, Ver.</span></div>
+            <div class="ico" aria-hidden="true">📍</div>
+            <div>
+              <b>Dirección</b>
+              <span>Av. Independencia 1234, Col. Centro, Veracruz, Ver.</span>
+            </div>
           </li>
           <li>
-            <div class="ico">📞</div>
-            <div><b>Teléfono</b><span>+52 229 123 4567 (también WhatsApp)</span></div>
-          </li>
-          <li>
-            <div class="ico">✉️</div>
-            <div><b>Correo</b><span>contacto@technova.mx</span></div>
-          </li>
-          <li>
-            <div class="ico">🕘</div>
-            <div><b>Horario</b><span>Lunes a viernes, 9:00 a 18:00 h</span></div>
+            <div class="ico" aria-hidden="true">✉️</div>
+            <div>
+              <b>Correo</b>
+              <span>contacto@technova.mx</span>
+            </div>
           </li>
         </ul>
       </div>
 
       <!-- Formulario -->
-      <div class="form-card">
-        <div class="error-msg" id="contacto-ok" style="display:none; background:#ecfdf3; color:#027a48; border-color:#a6f4c5;">
-          ¡Gracias! Tu mensaje fue enviado correctamente.
-        </div>
+      <div class="form-card reveal d2">
+        <p class="ok-msg" id="contacto-ok" role="status">
+          Mensaje enviado. Te respondemos al correo que dejaste.
+        </p>
+
         <form id="form-contacto" novalidate>
-          <div class="field">
+          <div class="field" id="f-nombre">
             <label for="c-nombre">Nombre</label>
-            <input type="text" id="c-nombre" required>
+            <input type="text" id="c-nombre" name="nombre" autocomplete="name" required>
+            <span class="msg">Escribe tu nombre completo, al menos 3 letras.</span>
           </div>
-          <div class="field">
+
+          <div class="field" id="f-correo">
             <label for="c-correo">Correo</label>
-            <input type="email" id="c-correo" required>
+            <input type="email" id="c-correo" name="correo" autocomplete="email"
+                   placeholder="nombre@empresa.com" required>
+            <span class="msg">Revisa el correo: debe tener el formato nombre@dominio.com.</span>
           </div>
-          <div class="field">
+
+          <div class="field" id="f-mensaje">
             <label for="c-mensaje">Mensaje</label>
-            <textarea id="c-mensaje" placeholder="Cuéntanos sobre tu proyecto…" required></textarea>
+            <textarea id="c-mensaje" name="mensaje" placeholder="Cuéntanos sobre tu proyecto…" required></textarea>
+            <span class="msg">Cuéntanos un poco más: al menos 10 caracteres.</span>
           </div>
+
           <button type="submit" class="btn btn-primary btn-block">Enviar mensaje</button>
         </form>
       </div>
@@ -67,12 +87,13 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
-      <small>© 2026 TechNova</small>
+      <div class="nav-brand"><span class="brand-dot" aria-hidden="true">◆</span> TechNova</div>
+      <small>© <span data-year>2026</span> TechNova · Veracruz, México</small>
     </div>
   </footer>
 
   <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/contacto.js"></script>
   <script>
     const session = requireSession();
