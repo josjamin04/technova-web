@@ -1,0 +1,16 @@
+# Normaliza los fines de línea al guardar en el repositorio.
+#
+# Sin esto, Git avisa "LF will be replaced by CRLF" en cada add y los
+# archivos aparecen como modificados por completo aunque no cambie una
+# sola letra: eso ensucia el historial y el reporte de evidencias.
+* text=auto eol=lf
+
+# Estos no se tocan nunca
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary

@@ -4,52 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechNova · Clima (API)</title>
+<meta name="description" content="Clima actual y pronóstico de cinco días de cualquier ciudad, con datos de la API pública Open-Meteo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8236b'/><path d='M16 7l9 9-9 9-9-9z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<script>
+  (function () {
+    var t = localStorage.getItem('tn_theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 </head>
 <body>
 
-  <nav class="navbar" id="navbar"></nav>
+  <nav class="navbar" id="navbar" aria-label="Navegación principal"></nav>
 
   <main class="page">
     <div class="page-head">
       <p class="eyebrow">Consumo de API · Open-Meteo</p>
       <h1>Clima en tiempo real</h1>
-      <p>Escribe una ciudad para consultar su clima actual. Datos en vivo desde Open-Meteo (sin API key).</p>
+      <p>
+        Escribe una ciudad y consulta sus condiciones actuales y el pronóstico de
+        los próximos cinco días. Datos en vivo de Open-Meteo, sin llave de acceso.
+      </p>
     </div>
 
-    <form id="form-clima" class="search-row">
+    <form id="form-clima" class="search-row" role="search">
       <div class="field">
-        <input type="text" id="input-ciudad" placeholder="Ej. Ciudad de México, Madrid, Tokyo…" autocomplete="off">
+        <label class="sr-only" for="input-ciudad" style="position:absolute;left:-9999px">Ciudad</label>
+        <input type="text" id="input-ciudad" placeholder="Veracruz, Madrid, Tokio…"
+               autocomplete="off" required>
       </div>
       <button type="submit" class="btn btn-primary">Buscar</button>
     </form>
 
-    <div id="clima-estado"></div>
+    <div class="city-chips" id="city-chips" aria-label="Ciudades sugeridas">
+      <button type="button" data-ciudad="Veracruz">Veracruz</button>
+      <button type="button" data-ciudad="Ciudad de México">CDMX</button>
+      <button type="button" data-ciudad="Coatzacoalcos">Coatzacoalcos</button>
+      <button type="button" data-ciudad="Madrid">Madrid</button>
+      <button type="button" data-ciudad="Tokio">Tokio</button>
+      <button type="button" data-ciudad="Buenos Aires">Buenos Aires</button>
+    </div>
 
-    <div class="weather-card" id="weather-card">
+    <div id="clima-estado" aria-live="polite"></div>
+
+    <section class="weather-card" id="weather-card" aria-label="Clima actual">
       <div class="weather-top">
-        <div>
+        <div class="weather-place">
           <h2 id="w-ciudad">—</h2>
-          <div class="cond" id="w-cond">—</div>
+          <p class="cond" id="w-cond">—</p>
+          <p class="now" id="w-hora">—</p>
         </div>
-        <div class="weather-emoji" id="w-emoji">🌡️</div>
+        <div class="weather-emoji" id="w-emoji" aria-hidden="true">🌡️</div>
       </div>
+
       <div class="weather-stats">
         <div class="wstat"><div class="v" id="w-temp">—</div><div class="l">Temperatura</div></div>
-        <div class="wstat"><div class="v" id="w-estado">—</div><div class="l">Estado del clima</div></div>
-        <div class="wstat"><div class="v" id="w-viento">—</div><div class="l">Velocidad del viento</div></div>
+        <div class="wstat wstat-wide"><div class="v v-text" id="w-estado">—</div><div class="l">Estado del clima</div></div>
+        <div class="wstat"><div class="v" id="w-viento">—</div><div class="l">Viento</div></div>
+        <div class="wstat"><div class="v" id="w-humedad">—</div><div class="l">Humedad</div></div>
+        <div class="wstat"><div class="v" id="w-sensacion">—</div><div class="l">Sensación</div></div>
       </div>
-    </div>
+
+      <div class="forecast" id="w-pronostico"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
-      <small>Fuente: open-meteo.com</small>
+      <div class="nav-brand"><span class="brand-dot" aria-hidden="true">◆</span> TechNova</div>
+      <small>API pública · open-meteo.com · geocodificación + pronóstico</small>
     </div>
   </footer>
 
   <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/api.js"></script>
   <script src="js/clima.js"></script>
   <script>

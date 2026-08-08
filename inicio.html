@@ -4,101 +4,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechNova · Inicio</title>
+<meta name="description" content="TechNova, estudio de desarrollo de software en Veracruz. Menú principal del panel interno.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8236b'/><path d='M16 7l9 9-9 9-9-9z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<script>
+  (function () {
+    var t = localStorage.getItem('tn_theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 </head>
 <body>
 
-  <nav class="navbar" id="navbar"></nav>
+  <nav class="navbar" id="navbar" aria-label="Navegación principal"></nav>
 
-  <!-- HERO -->
+  <!-- ================= PORTADA ================= -->
   <header class="hero">
     <div class="hero-inner">
       <div>
-        <p class="eyebrow">Empresa de tecnología · Fundada en 2019</p>
-        <h1>Construimos el <span class="grad">software</span> que tu negocio necesita.</h1>
-        <p class="lead" id="lead">
-          En TechNova diseñamos, desarrollamos y desplegamos soluciones web y móviles
-          a la medida. Del primer boceto al despliegue en producción.
+        <p class="eyebrow anim-rise">Estudio de software · Veracruz, MX</p>
+        <h1 class="anim-rise d1">Del primer commit al <em>despliegue</em> en producción.</h1>
+        <p class="lead anim-rise d2">
+          En TechNova diseñamos, desarrollamos y publicamos aplicaciones web y móviles.
+          Este sitio es también nuestra bitácora: se construyó en equipo, rama por rama,
+          y se vuelve a publicar solo cada vez que integramos un cambio.
         </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="productos.html">Ver nuestros servicios</a>
+        <div class="hero-cta anim-rise d3">
+          <a class="btn btn-primary" href="productos.html">Ver servicios</a>
           <a class="btn btn-ghost" href="nosotros.html">Conócenos</a>
         </div>
       </div>
-      <div class="hero-visual">
-        <img src="https://picsum.photos/seed/technova-hero/720/540" alt="Equipo de TechNova trabajando" loading="lazy">
-      </div>
+
+      <!-- Firma visual: el grafo real de ramas de este proyecto -->
+      <figure class="gitgraph anim-rise d2" style="margin:0">
+        <figcaption>
+          <span>historial del repositorio</span>
+          <span class="live">main desplegada</span>
+        </figcaption>
+
+        <svg viewBox="0 0 560 360" role="img"
+             aria-label="Diagrama de las ramas del equipo integrándose a la rama principal y desplegándose.">
+          <!-- rama principal -->
+          <path class="gg-line" d="M30 300 H530" stroke="rgba(255,255,255,.32)"/>
+          <!-- ramas por integrante -->
+          <path class="gg-line b1" d="M90 300 C118 300 140 278 140 220 H330 C330 278 352 300 380 300" stroke="#ff4d86"/>
+          <path class="gg-line b2" d="M130 300 C158 300 180 278 180 140 H400 C400 278 422 300 450 300" stroke="#9a7dff"/>
+          <path class="gg-line b3" d="M170 300 C198 300 220 278 220 60 H440 C440 278 462 300 490 300" stroke="#ffb84d"/>
+
+          <!-- commits de main -->
+          <g fill="#ffffff">
+            <circle class="gg-dot" cx="30"  cy="300" r="5" style="animation-delay:.15s"/>
+            <circle class="gg-dot" cx="380" cy="300" r="5" style="animation-delay:1.5s"/>
+            <circle class="gg-dot" cx="450" cy="300" r="5" style="animation-delay:1.65s"/>
+            <circle class="gg-dot" cx="490" cy="300" r="5" style="animation-delay:1.8s"/>
+            <circle class="gg-dot" cx="530" cy="300" r="8" style="animation-delay:1.95s"/>
+          </g>
+          <!-- commits por rama: tres por página, como pide la práctica -->
+          <g fill="#ff4d86">
+            <circle class="gg-dot" cx="180" cy="220" r="5" style="animation-delay:.85s"/>
+            <circle class="gg-dot" cx="240" cy="220" r="5" style="animation-delay:.95s"/>
+            <circle class="gg-dot" cx="300" cy="220" r="5" style="animation-delay:1.05s"/>
+          </g>
+          <g fill="#9a7dff">
+            <circle class="gg-dot" cx="230" cy="140" r="5" style="animation-delay:1.05s"/>
+            <circle class="gg-dot" cx="295" cy="140" r="5" style="animation-delay:1.15s"/>
+            <circle class="gg-dot" cx="360" cy="140" r="5" style="animation-delay:1.25s"/>
+          </g>
+          <g fill="#ffb84d">
+            <circle class="gg-dot" cx="270" cy="60" r="5" style="animation-delay:1.25s"/>
+            <circle class="gg-dot" cx="330" cy="60" r="5" style="animation-delay:1.35s"/>
+            <circle class="gg-dot" cx="395" cy="60" r="5" style="animation-delay:1.45s"/>
+          </g>
+
+          <!-- etiquetas -->
+          <g class="gg-label">
+            <text x="224" y="46"  fill="#ffb84d">lizet-dev</text>
+            <text x="184" y="126" fill="#9a7dff">isra-dev</text>
+            <text x="144" y="206" fill="#ff4d86">jamin-dev</text>
+            <text x="30"  y="332" fill="rgba(255,255,255,.55)">main</text>
+            <text x="530" y="332" fill="rgba(255,255,255,.55)" text-anchor="end">netlify</text>
+          </g>
+        </svg>
+      </figure>
     </div>
 
-    <div class="stat-row">
-      <div class="stat"><div class="num"><span class="grad">120+</span></div><div class="lbl">Proyectos entregados</div></div>
-      <div class="stat"><div class="num"><span class="grad">98%</span></div><div class="lbl">Clientes satisfechos</div></div>
-      <div class="stat"><div class="num"><span class="grad">7</span></div><div class="lbl">Años de experiencia</div></div>
-      <div class="stat"><div class="num"><span class="grad">24/7</span></div><div class="lbl">Soporte técnico</div></div>
+    <!-- Datos del proyecto, en la tipografía de datos -->
+    <div class="ticker">
+      <div class="cell reveal">
+        <div class="k">Ramas de trabajo</div>
+        <div class="v"><span data-count="9">9</span></div>
+      </div>
+      <div class="cell reveal d1">
+        <div class="k">Integraciones (PR)</div>
+        <div class="v"><span data-count="7">7</span></div>
+      </div>
+      <div class="cell reveal d2">
+        <div class="k">APIs conectadas</div>
+        <div class="v"><span data-count="3">3</span></div>
+      </div>
+      <div class="cell reveal d3">
+        <div class="k">Publicación</div>
+        <div class="v">Netlify <small>· auto</small></div>
+      </div>
     </div>
   </header>
 
-  <!-- MENÚ PRINCIPAL -->
+  <!-- ================= MENÚ PRINCIPAL ================= -->
   <main class="page">
-    <div class="page-head">
-      <p class="eyebrow">Panel principal</p>
+    <div class="page-head reveal">
+      <p class="eyebrow">Menú principal</p>
       <h1 id="saludo">Bienvenido</h1>
-      <p>Selecciona un módulo para comenzar a trabajar.</p>
+      <p>Elige un módulo para empezar a trabajar.</p>
     </div>
 
     <div class="menu-grid">
-      <a class="menu-card" href="nosotros.html">
-        <div class="menu-ico">🏢</div>
+      <a class="menu-card reveal" href="nosotros.html">
+        <span class="tag">contenido</span>
+        <div class="menu-ico" aria-hidden="true">🏛️</div>
         <h3>Nosotros</h3>
         <p>Historia, misión y visión de la empresa.</p>
-        <div class="go">Abrir →</div>
+        <div class="go">Abrir <span aria-hidden="true">→</span></div>
       </a>
-      <a class="menu-card" href="galeria.html">
-        <div class="menu-ico">🖼️</div>
+
+      <a class="menu-card reveal d1" href="galeria.html">
+        <span class="tag">contenido</span>
+        <div class="menu-ico" aria-hidden="true">🖼️</div>
         <h3>Galería</h3>
-        <p>Un recorrido visual por nuestro trabajo.</p>
-        <div class="go">Abrir →</div>
+        <p>Un recorrido visual por el trabajo del estudio.</p>
+        <div class="go">Abrir <span aria-hidden="true">→</span></div>
       </a>
-      <a class="menu-card" href="productos.html">
-        <div class="menu-ico">📦</div>
-        <h3>Servicios y productos</h3>
-        <p>Administra el catálogo con altas, ediciones y bajas.</p>
-        <div class="go">Abrir →</div>
+
+      <a class="menu-card reveal d2" href="productos.html">
+        <span class="tag">catálogo · CRUD</span>
+        <div class="menu-ico" aria-hidden="true">📦</div>
+        <h3>Servicios</h3>
+        <p>Catálogo con altas, cambios y bajas.</p>
+        <div class="go">Abrir <span aria-hidden="true">→</span></div>
       </a>
-      <a class="menu-card" href="usuarios.html">
-        <div class="menu-ico">👥</div>
-        <h3>Usuarios (API)</h3>
-        <p>Directorio de usuarios desde una API pública.</p>
-        <div class="go">Abrir →</div>
+
+      <a class="menu-card reveal" href="paises.html">
+        <span class="tag">API pública</span>
+        <div class="menu-ico" aria-hidden="true">🌎</div>
+        <h3>Explorador de países</h3>
+        <p>Datos de 250 países desde REST Countries, con búsqueda y filtros.</p>
+        <div class="go">Abrir <span aria-hidden="true">→</span></div>
       </a>
-      <a class="menu-card" href="clima.html">
-        <div class="menu-ico">🌤️</div>
-        <h3>Clima (API)</h3>
-        <p>Clima actual de cualquier ciudad en tiempo real.</p>
-        <div class="go">Abrir →</div>
+
+      <a class="menu-card reveal d1" href="clima.html">
+        <span class="tag">API pública</span>
+        <div class="menu-ico" aria-hidden="true">🌤️</div>
+        <h3>Clima</h3>
+        <p>Condiciones actuales y pronóstico de cualquier ciudad.</p>
+        <div class="go">Abrir <span aria-hidden="true">→</span></div>
       </a>
-      <a class="menu-card" href="contacto.html">
-        <div class="menu-ico">✉️</div>
+
+      <a class="menu-card reveal d2" href="juego.html">
+        <span class="tag">API pública</span>
+        <div class="menu-ico" aria-hidden="true">🃏</div>
+        <h3>Memorama</h3>
+        <p>Juego de memoria con cartas repartidas en vivo por Deck of Cards.</p>
+        <div class="go">Abrir <span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="menu-card reveal" href="contacto.html">
+        <span class="tag">formulario</span>
+        <div class="menu-ico" aria-hidden="true">✉️</div>
         <h3>Contacto</h3>
-        <p>Escríbenos o solicita una cotización.</p>
-        <div class="go">Abrir →</div>
+        <p>Mensajes y solicitudes de cotización.</p>
+        <div class="go">Abrir <span aria-hidden="true">→</span></div>
       </a>
     </div>
   </main>
 
+  <!-- ================= BANDA DE PRESENTACIÓN ================= -->
+  <section class="band">
+    <div class="band-inner">
+      <div class="reveal">
+        <p class="eyebrow">Quiénes somos</p>
+        <h2>Un equipo pequeño que entrega software terminado.</h2>
+        <p>
+          Somos tres desarrolladores en Veracruz. Trabajamos por ramas, revisamos el
+          código antes de integrarlo y publicamos en cuanto la versión es estable.
+          Así el cliente ve avances cada semana, no al final del proyecto.
+        </p>
+        <p style="margin-top:1.5rem">
+          <a class="btn btn-primary" href="contacto.html">Cuéntanos tu proyecto</a>
+        </p>
+      </div>
+      <div class="band-img reveal d2">
+        <img src="img/equipo.svg" width="960" height="600"
+             alt="Ilustración de tres estaciones de trabajo conectadas entre sí." loading="lazy">
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="nav-brand"><span class="brand-dot">◆</span> TechNova</div>
-      <small>© 2026 TechNova — Todos los derechos reservados.</small>
+      <div class="nav-brand"><span class="brand-dot" aria-hidden="true">◆</span> TechNova</div>
+      <nav class="footer-links" aria-label="Enlaces del pie">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Servicios</a>
+        <a href="paises.html">Países</a>
+        <a href="clima.html">Clima</a>
+        <a href="juego.html">Memorama</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <small>© <span data-year>2026</span> TechNova · Todos los derechos reservados</small>
     </div>
   </footer>
 
   <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
   <script>
+    /* Inicio · Jamín ------------------------------------------------ */
     const session = requireSession();
     if (session) {
       renderNavbar(session, 'inicio');
-      document.getElementById('saludo').textContent = `Hola, ${session.nombre} 👋`;
+      document.getElementById('saludo').textContent = `Hola, ${session.nombre}`;
     }
   </script>
 </body>

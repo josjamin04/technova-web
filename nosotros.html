@@ -4,19 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechNova · Nosotros</title>
+<meta name="description" content="Historia, misión y visión de TechNova, estudio de desarrollo de software en Veracruz.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8236b'/><path d='M16 7l9 9-9 9-9-9z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<!-- Aplica el tema guardado antes de pintar, para que no haya destello -->
+<script>
+  (function () {
+    var t = localStorage.getItem('tn_theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 </head>
 <body>
 
-  <nav class="navbar" id="navbar"></nav>
+  <nav class="navbar" id="navbar" aria-label="Navegación principal"></nav>
 
   <main class="page">
-    <div class="page-head">
+    <div class="page-head reveal">
       <p class="eyebrow">Quiénes somos</p>
       <h1>Nosotros</h1>
     </div>
 
-    <section class="about-hero">
+    <section class="about-hero reveal d1">
       <div>
         <p style="color:var(--ink-soft); font-size:15px;">
           TechNova nació en 2019 como un pequeño taller de tres desarrolladores con una idea simple:
@@ -31,21 +45,21 @@
           <span class="chip">Innovación</span>
         </div>
       </div>
-      <img src="https://picsum.photos/seed/technova-team/640/480" alt="Equipo de TechNova" loading="lazy">
+      <img src="img/nosotros.svg" width="960" height="600" alt="Ilustración del taller de TechNova y los hitos de la empresa." loading="lazy">
     </section>
 
     <section class="about-cards">
-      <article class="about-block">
+      <article class="about-block reveal">
         <div class="num">01</div>
         <h3>Historia</h3>
         <p>Comenzamos en un coworking con un solo cliente. Siete años después hemos entregado más de 120 proyectos a empresas de distintos sectores, creciendo siempre de la mano de quienes confían en nosotros.</p>
       </article>
-      <article class="about-block">
+      <article class="about-block reveal d1">
         <div class="num">02</div>
         <h3>Misión</h3>
         <p>Crear soluciones tecnológicas a la medida que resuelvan problemas reales, con un trato humano y honesto, ayudando a nuestros clientes a crecer con herramientas confiables.</p>
       </article>
-      <article class="about-block">
+      <article class="about-block reveal d2">
         <div class="num">03</div>
         <h3>Visión</h3>
         <p>Ser el aliado tecnológico de referencia para las pequeñas y medianas empresas de la región, reconocidos por la calidad de nuestro trabajo y la cercanía con cada cliente.</p>
@@ -61,6 +75,7 @@
   </footer>
 
   <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
   <script>
     const session = requireSession();
     if (session) renderNavbar(session, 'nosotros');

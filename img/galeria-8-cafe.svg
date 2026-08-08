@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380" width="500" height="380" role="img">
+  <defs>
+    <radialGradient id="g1" cx="75%" cy="14%" r="70%">
+      <stop offset="0" stop-color="#ef9f2a" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ef9f2a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="8%" cy="92%" r="65%">
+      <stop offset="0" stop-color="#e8236b" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e8236b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rej" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="500" height="380" fill="#17122b"/>
+  <rect width="500" height="380" fill="url(#g1)"/>
+  <rect width="500" height="380" fill="url(#g2)"/>
+  <rect width="500" height="380" fill="url(#rej)"/>
+  <path d="M150 150h160v90a80 80 0 0 1-160 0z" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".3" stroke-width="3"/>
+  <path d="M310 170h34a30 30 0 0 1 0 60h-34" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="3"/>
+  <path d="M120 330h220" stroke="#ffffff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
+  <path d="M196 120c0-18 22-18 22-36M240 116c0-18 22-18 22-36" fill="none" stroke="#ef9f2a" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M370 160l-30 60 30 60" fill="none" stroke="#e8236b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420 160l30 60-30 60" fill="none" stroke="#6c4bf6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

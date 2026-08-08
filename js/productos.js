@@ -10,11 +10,11 @@ const PRODUCTOS_KEY = 'tn_productos';
 
 /* Catálogo inicial: se carga la primera vez (mínimo 5 servicios). */
 const SEED_PRODUCTOS = [
-  { id: 'p1', nombre: 'Desarrollo Web',        desc: 'Sitios y aplicaciones web modernas, rápidas y responsivas.', precio: 12000, img: 'https://picsum.photos/seed/web/400/300' },
-  { id: 'p2', nombre: 'Aplicaciones móviles',  desc: 'Apps nativas e híbridas para Android e iOS.',                 precio: 18000, img: 'https://picsum.photos/seed/mobile/400/300' },
-  { id: 'p3', nombre: 'Consultoría',           desc: 'Acompañamiento tecnológico y arquitectura de software.',      precio: 8000,  img: 'https://picsum.photos/seed/consult/400/300' },
-  { id: 'p4', nombre: 'Soporte técnico',       desc: 'Mantenimiento y soporte 24/7 para tus sistemas.',             precio: 5000,  img: 'https://picsum.photos/seed/support/400/300' },
-  { id: 'p5', nombre: 'Seguridad informática', desc: 'Auditorías, protección de datos y respuesta a incidentes.',   precio: 15000, img: 'https://picsum.photos/seed/security/400/300' },
+  { id: 'p1', nombre: 'Desarrollo Web',        desc: 'Sitios y aplicaciones web modernas, rápidas y responsivas.', precio: 12000, img: 'img/servicio-web.svg' },
+  { id: 'p2', nombre: 'Aplicaciones móviles',  desc: 'Apps nativas e híbridas para Android e iOS.',                 precio: 18000, img: 'img/servicio-movil.svg' },
+  { id: 'p3', nombre: 'Consultoría',           desc: 'Acompañamiento tecnológico y arquitectura de software.',      precio: 8000,  img: 'img/servicio-consultoria.svg' },
+  { id: 'p4', nombre: 'Soporte técnico',       desc: 'Mantenimiento y soporte 24/7 para tus sistemas.',             precio: 5000,  img: 'img/servicio-soporte.svg' },
+  { id: 'p5', nombre: 'Seguridad informática', desc: 'Auditorías, protección de datos y respuesta a incidentes.',   precio: 15000, img: 'img/servicio-seguridad.svg' },
 ];
 
 let editandoId = null;
@@ -100,7 +100,7 @@ function guardarProducto(e) {
     nombre: document.getElementById('f-nombre').value.trim(),
     desc:   document.getElementById('f-desc').value.trim(),
     precio: Number(document.getElementById('f-precio').value) || 0,
-    img:    document.getElementById('f-img').value.trim() || 'https://picsum.photos/seed/nuevo/400/300',
+    img:    document.getElementById('f-img').value.trim() || 'img/servicio-nuevo.svg',
   };
 
   if (editandoId) {
