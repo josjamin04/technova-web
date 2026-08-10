@@ -39,7 +39,7 @@ git log --oneline --graph --all --decorate
 - Captura del Login: ____
 - Captura del Menú/Inicio: ____
 - Captura de páginas informativas (Nosotros, Galería, Productos): ____
-- Captura de las 2 APIs funcionando (Usuarios y Clima): ____
+- Captura de las 2 APIs funcionando (Países y Clima): ____
 - URL del sitio publicado (GitHub Pages): `https://____.github.io/technova-web/`
 
 ---
